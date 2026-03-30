@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birutas Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--yellow:#ffcc00;--card:#1c1c1c}
+body{margin:0;font-family:'Poppins',sans-serif;background:url('https://source.unsplash.com/1600x900/?burger') no-repeat center/cover;color:white}
+.overlay{background:rgba(0,0,0,0.85);min-height:100vh}
+header{text-align:center;padding:20px;background:rgba(0,0,0,0.7);border-bottom:3px solid var(--yellow)}
+header h1{color:var(--yellow)}
+.section{padding:40px 15px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.card{background:var(--card);border-radius:12px;padding:10px;cursor:pointer;transition:.3s}
+.card:hover{transform:scale(1.05);box-shadow:0 0 15px rgba(255,204,0,0.5)}
+.card img{width:100%;border-radius:10px;height:120px;object-fit:cover}
+.order-box{background:var(--card);padding:20px;border-radius:12px;max-width:500px;margin:auto}
+select,textarea{width:100%;padding:12px;margin:10px 0;border:none;border-radius:8px;background:#111;color:white}
+button{width:100%;padding:15px;border:none;border-radius:10px;background:var(--yellow);color:black;font-weight:bold;cursor:pointer}
+.qr-box{display:none;margin-top:20px}
+.pix-key{background:#111;padding:10px;border-radius:8px;margin-top:10px}
+.copy-btn{margin-top:10px;background:#00c853;color:white}
+.whatsapp-btn{margin-top:15px;background:#25D366;color:white}
+</style>
+</head>
+<body>
+<div class="overlay">
+
+<header>
+<h1>🍔 Birutas Delivery</h1>
+</header>
+
+<section class="section">
+<h2>🍟 Escolha seu lanche</h2>
+<div class="cards">
+<div class="card" onclick="selecionar('Hambúrguer')"><img src="hamburguer.jpg"><p>Hambúrguer</p></div>
+<div class="card" onclick="selecionar('Batata Frita')"><img src="batata.jpg"><p>Batata</p></div>
+<div class="card" onclick="selecionar('Pizza')"><img src="pizza.jpg"><p>Pizza</p></div>
+<div class="card" onclick="selecionar('Hot Dog')"><img src="hotdog.jpg"><p>Hot Dog</p></div>
+</div>
+</section>
+
+<section class="section">
+<h2>⚡ Finalizar Pedido</h2>
+<div class="order-box">
+
+<select id="pedido">
+<option value="">Selecione</option>
+<option>Hambúrguer</option>
+<option>Batata Frita</option>
+<option>Pizza</option>
+<option>Hot Dog</option>
+</select>
+
+<select id="pagamento">
+<option value="">Pagamento</option>
+<option>Pix</option>
+<option>Cartão</option>
+<option>Dinheiro</option>
+</select>
+
+<textarea id="obs" placeholder="Observações (ex: sem cebola)"></textarea>
+
+<button onclick="mostrarQR()">Finalizar Pedido</button>
+
+<div class="qr-box" id="qrBox">
+<h3>💸 Pagamento Pix</h3>
+<img id="qrImg" width="200">
+
+<div class="pix-key" id="pixKey">00020126360014br.gov.bcb.pix0114+556299175126352040000530398654040.015802BR5914Alisson  alves6009Sao Paulo62240520daqr14959054518931486304570A</div>
+<button class="copy-btn" onclick="copiarPix()">📋 Copiar chave Pix</button>
+
+<a id="whatsappLink" class="whatsapp-btn" target="_blank">
+Confirmar pagamento no WhatsApp
+</a>
+
+</div>
+
+</div>
+</section>
+
+</div>
+
+<script>
+function selecionar(item){
+  document.getElementById('pedido').value=item;
+}
+
+function gerarQRCode(){
+  return `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=pedido-${Math.random()}`;
+}
+
+function mostrarQR(){
+  const pedido=document.getElementById('pedido').value;
+  const pagamento=document.getElementById('pagamento').value;
+  const obs=document.getElementById('obs').value;
+
+  if(!pedido||!pagamento){alert('Selecione tudo');return}
+
+  if(pagamento==='Pix'){
+    document.getElementById('qrImg').src=gerarQRCode();
+    document.getElementById('qrBox').style.display='block';
+
+    const mensagem = encodeURIComponent(`Olá, já fiz o pagamento do pedido!%0A%0APedido: ${pedido}%0AObservação: ${obs || 'Nenhuma'}%0AStatus: Pagamento enviado ✅`);
+
+    document.getElementById('whatsappLink').href = `https://wa.me/5562993478598?text=${mensagem}`;
+  }else{
+    alert('Pedido enviado para cozinha! 🍔');
+  }
+}
+
+function copiarPix(){
+  const chave=document.getElementById('pixKey').innerText;
+  navigator.clipboard.writeText(chave);
+  alert('Chave Pix copiada!');
+}
+</script>
+
+</body>
+</html>
